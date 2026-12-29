@@ -2,6 +2,8 @@
 
 Ontdekkersapp voor Berlijn, voor kinderen van 10 tot 13 jaar. Tien wandelingen, 43 stops, missies, vragen, stickers, scores en een dagboek. Werkt ook zonder internet.
 
+Met een oudermodus: diepere teksten, routedetails per stuk, gpx-bestanden en officiële sites. Wisselen kan bij Meer.
+
 Open de app: https://on3vz.github.io/BerlinKids/
 
 ## Op de gsm zetten
