@@ -215,5 +215,6 @@ kop();map.setView(w.r[0],15);ga(n);meter();$('meter').onclick=()=>toon('muur');i
 const net=()=>{$('net').hidden=navigator.onLine;$('net').textContent='Geen internet. Kaart, gps, foto\'s en uitleg werken gewoon verder.';if(navigator.onLine&&!map.hasLayer(osm)&&self===top){fout=0;osm.addTo(map)}};
 addEventListener('online',net);addEventListener('offline',net);net();
 addEventListener('click',e=>{const a=e.target.closest?.('a[href^="http"]');if(a&&!navigator.onLine){e.preventDefault();$('net').textContent='Deze link heeft internet nodig. Volg intussen de lijn op de kaart in de app.';$('net').scrollIntoView({block:'nearest'})}});
-if('serviceWorker'in navigator&&self===top&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&self===top&&isSecureContext){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('nieuw').hidden=false});$('nieuw').querySelector('button').onclick=()=>location.reload();
+  navigator.serviceWorker.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})).catch(()=>{})}
 }
